@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+pydantic
+agent-learning-kit==0.3.8
