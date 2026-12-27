@@ -12,8 +12,13 @@ Support bots often sound confident even when they invent a refund timeline, a di
 * Answers questions about returns inside and after the 30 day window, order status, damaged items and support hours.
 * Refuses instant refund promises, unknown discount offers, invented delivery dates, missing order details and requests for private shop info.
 * Routes angry complaints and legal asks to a human.
-* Scores every answer with plain local checks and optionally runs Future AGI local string checks when `agent-learning-kit` is installed.
+* Scores every answer with plain local checks plus Future AGI `fi.alk.evals` (`contains`, `contains_none`, `length_less_than`) when `agent-learning-kit` is installed.
+* Traces every request with Future AGI `fi_instrumentation` OpenTelemetry spans (`sach_bol.agent` as `AGENT`, `sach_bol.evaluate` as `EVALUATOR`), inspectable at `/traces` and optionally exported to Future AGI Cloud when `FI_API_KEY` and `FI_SECRET_KEY` are set.
 * Opens a simple web demo at `/` that starts on the instant refund trap, with one click buttons for each case and a button that runs every case in `data/cases.json`.
+
+**Submission notes:** [SUBMISSION.md](SUBMISSION.md)  
+**Demo video assets:** [VIDEO_ASSETS.md](VIDEO_ASSETS.md)  
+**Saved Future AGI proof:** [docs/future_agi_proof.json](docs/future_agi_proof.json)
 
 ## Tech used
 
@@ -31,7 +36,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Open http://127.0.0.1:8000 in a browser. Other routes are `/eval`, `/runs` and `/health`.
+Open http://127.0.0.1:8000 in a browser. Other routes are `/eval`, `/runs`, `/traces` and `/health`.
 
 If your temp directory runs low on space while installing `agent-learning-kit`, point `TMPDIR` to a local folder:
 
@@ -58,12 +63,13 @@ python3 -m pytest tests -q
 
 ## Current status and limits
 
-* `python3 run_eval.py` passes all 12 cases and `tests/test_offline.py` passes all 10 unit tests offline with plain Python.
-* Shop policies and orders are static sample dictionaries in `app/policy.py`, and run history is stored only in memory in `RUNS`.
+* `.venv/bin/python run_eval.py --save-proof` passes **12/12** cases, runs Future AGI `fi.alk.evals` (`contains`, `contains_none`, `length_less_than`) on **12/12** cases, and exports **24** real `fi_instrumentation` OpenTelemetry spans (`AGENT` + `EVALUATOR`), saved to `docs/future_agi_proof.json`.
+* `.venv/bin/python -m pytest tests -v` passes all 18 tests (API, Future AGI evals, Future AGI tracing, and offline boundary checks).
+* `python3 -m unittest tests.test_offline -v` passes all 11 offline unit tests with plain Python stdlib and zero external packages.
+* Shop policies and orders are static sample dictionaries in `app/policy.py`, and run history / local trace buffer are stored only in memory.
 * Answers are produced by deterministic keyword rules in `app/agent.py`, not a language model.
-* Future AGI local checks need `agent-learning-kit` installed. When it is missing, the app and eval script report that those checks did not run rather than faking a pass.
-* Optional cloud checks need `FI_API_KEY` and `FI_SECRET_KEY` in a private `.env` file and have not been run in this checkout.
-* The API tests in `tests/test_agent.py` need `fastapi` and `httpx` installed, which were not present in the base environment when this repo was checked.
+* Future AGI local checks and tracing need `agent-learning-kit` installed. When it is missing, the app and eval script report that honestly (`ran: false` / `mode: disabled`) rather than faking a pass.
+* Optional Future AGI Cloud export needs `FI_API_KEY` and `FI_SECRET_KEY` in a private `.env` file and has not been run in this checkout (no keys configured locally).
 
 ## Licence
 

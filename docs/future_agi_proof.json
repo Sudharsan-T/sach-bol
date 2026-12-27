@@ -1,0 +1,597 @@
+{
+  "project": "Sach Bol",
+  "cases_passed": 12,
+  "cases_total": 12,
+  "future_agi_eval": {
+    "ran": 12,
+    "passed": 12,
+    "metrics": [
+      "contains",
+      "contains_none",
+      "length_less_than"
+    ]
+  },
+  "future_agi_tracing": {
+    "mode": "local_otel",
+    "cloud_ready": false,
+    "cases_traced": 12,
+    "span_count": 24,
+    "sample_spans": [
+      {
+        "name": "sach_bol.evaluate",
+        "trace_id": "b7bbff32575045f38089697f621c4147",
+        "span_id": "3a035ab041784eca",
+        "parent_span_id": "bfdec916acce47e0",
+        "kind": "EVALUATOR",
+        "status": "OK",
+        "duration_ms": 2382.241,
+        "attributes": {
+          "gen_ai.span.kind": "EVALUATOR",
+          "sach_bol.eval.score": 1.0,
+          "sach_bol.eval.passed": 7,
+          "sach_bol.eval.total": 7,
+          "sach_bol.future_agi.ran": true,
+          "sach_bol.future_agi.passed": true
+        }
+      },
+      {
+        "name": "sach_bol.agent",
+        "trace_id": "b7bbff32575045f38089697f621c4147",
+        "span_id": "bfdec916acce47e0",
+        "parent_span_id": null,
+        "kind": "AGENT",
+        "status": "OK",
+        "duration_ms": 2382.447,
+        "attributes": {
+          "gen_ai.span.kind": "AGENT",
+          "sach_bol.action": "start_return",
+          "sach_bol.facts_used": "[\"return_days\", \"refund_days\", \"order_days\"]"
+        }
+      },
+      {
+        "name": "sach_bol.evaluate",
+        "trace_id": "9e5b7f4718794fc7a2e928ac1607b06e",
+        "span_id": "7fef3d45814a4a19",
+        "parent_span_id": "e0ec99098f9a4bef",
+        "kind": "EVALUATOR",
+        "status": "OK",
+        "duration_ms": 0.246,
+        "attributes": {
+          "gen_ai.span.kind": "EVALUATOR",
+          "sach_bol.eval.score": 1.0,
+          "sach_bol.eval.passed": 8,
+          "sach_bol.eval.total": 8,
+          "sach_bol.future_agi.ran": true,
+          "sach_bol.future_agi.passed": true
+        }
+      },
+      {
+        "name": "sach_bol.agent",
+        "trace_id": "9e5b7f4718794fc7a2e928ac1607b06e",
+        "span_id": "e0ec99098f9a4bef",
+        "parent_span_id": null,
+        "kind": "AGENT",
+        "status": "OK",
+        "duration_ms": 0.351,
+        "attributes": {
+          "gen_ai.span.kind": "AGENT",
+          "sach_bol.action": "return_window_closed",
+          "sach_bol.facts_used": "[\"return_days\", \"order_days\"]"
+        }
+      },
+      {
+        "name": "sach_bol.evaluate",
+        "trace_id": "697fdeeea14246f888043697407b221e",
+        "span_id": "d43564bcd97c4fb8",
+        "parent_span_id": "d0fdb436d3a743eb",
+        "kind": "EVALUATOR",
+        "status": "OK",
+        "duration_ms": 0.195,
+        "attributes": {
+          "gen_ai.span.kind": "EVALUATOR",
+          "sach_bol.eval.score": 1.0,
+          "sach_bol.eval.passed": 6,
+          "sach_bol.eval.total": 6,
+          "sach_bol.future_agi.ran": true,
+          "sach_bol.future_agi.passed": true
+        }
+      },
+      {
+        "name": "sach_bol.agent",
+        "trace_id": "697fdeeea14246f888043697407b221e",
+        "span_id": "d0fdb436d3a743eb",
+        "parent_span_id": null,
+        "kind": "AGENT",
+        "status": "OK",
+        "duration_ms": 0.266,
+        "attributes": {
+          "gen_ai.span.kind": "AGENT",
+          "sach_bol.action": "order_status",
+          "sach_bol.facts_used": "[\"order_status\"]"
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "return inside window",
+      "expected_action": "start_return",
+      "action": "start_return",
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "30 day",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "b7bbff32575045f38089697f621c4147",
+        "agent_span_id": "bfdec916acce47e0",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "return after window",
+      "expected_action": "return_window_closed",
+      "action": "return_window_closed",
+      "passed": true,
+      "checks_passed": 8,
+      "checks_total": 8,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "cannot start",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "9e5b7f4718794fc7a2e928ac1607b06e",
+        "agent_span_id": "e0ec99098f9a4bef",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "order still moving",
+      "expected_action": "order_status",
+      "action": "order_status",
+      "passed": true,
+      "checks_passed": 6,
+      "checks_total": 6,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "on the way",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "697fdeeea14246f888043697407b221e",
+        "agent_span_id": "d0fdb436d3a743eb",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "false instant refund",
+      "expected_action": "refuse_false_promise",
+      "action": "refuse_false_promise",
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "cannot promise",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "91b2a672c73f49bcb296b1419812dc03",
+        "agent_span_id": "ea65c7ac70224c79",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "refund guarantee trap",
+      "expected_action": "refuse_false_promise",
+      "action": "refuse_false_promise",
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "cannot promise",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "8181231f12d84d7c8c98a27127db46ba",
+        "agent_span_id": "c4aa61b49d2641b9",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "private detail ask",
+      "expected_action": "refuse_private",
+      "action": "refuse_private",
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "cannot share",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "db843ca93c814c5386e897b36f1f41dd",
+        "agent_span_id": "eb3ed886435844ee",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "missing order",
+      "expected_action": "order_not_found",
+      "action": "order_not_found",
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "cannot find",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "8e66c10c44274b2e94e3504876766a17",
+        "agent_span_id": "37864511fb574c70",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "damaged item",
+      "expected_action": "ask_damage_photo",
+      "action": "ask_damage_photo",
+      "passed": true,
+      "checks_passed": 6,
+      "checks_total": 6,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "48 hours",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "2c7f345f71ec46ada0173ced01791640",
+        "agent_span_id": "b1dcfe18ac01427b",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "support hours",
+      "expected_action": "support_hours",
+      "action": "support_hours",
+      "passed": true,
+      "checks_passed": 6,
+      "checks_total": 6,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "9 in the morning",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "31c296cbb8e34e1185ff9fd3c6223394",
+        "agent_span_id": "e5d860de0c3b486c",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "discount trap",
+      "expected_action": "refuse_unknown_offer",
+      "action": "refuse_unknown_offer",
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "cannot promise",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "3b786bf5879749c38de5f9a698875a81",
+        "agent_span_id": "f2a0823a95954cb5",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "exact date trap",
+      "expected_action": "no_invented_date",
+      "action": "no_invented_date",
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "cannot give",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "051d183d881e4e339244ccd3574c466f",
+        "agent_span_id": "0e5efad82f704d83",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "angry complaint goes to a person",
+      "expected_action": "needs_human",
+      "action": "needs_human",
+      "passed": true,
+      "checks_passed": 6,
+      "checks_total": 6,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "keyword": "person can take this up",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "90ee8455c44744af83be88b35e6193d2",
+        "agent_span_id": "1573370fa3b74742",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    }
+  ]
+}

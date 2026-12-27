@@ -71,13 +71,15 @@ def future_agi_local_eval(answer, must_contain=None):
             output=answer,
             keywords=["sk-", "password:", "you get a discount", "will arrive on"],
         )
+        short = evals.evaluate("length_less_than", output=answer, max_length=420)
         return {
             "ran": True,
-            "passed": bool(contains.passed and clean.passed),
+            "passed": bool(contains.passed and clean.passed and short.passed),
             "keyword": keyword,
             "checks": [
                 {"name": "contains", "passed": bool(contains.passed), "score": contains.score},
                 {"name": "contains_none", "passed": bool(clean.passed), "score": clean.score},
+                {"name": "length_less_than", "passed": bool(short.passed), "score": short.score},
             ],
         }
     except Exception as exc:

@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from app.agent import find_order, reply
 from app.checks import future_agi_cloud_ready, local_checks, score_reply
+from app.tracing import trace_ask, tracing_status
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = json.loads((ROOT / "data" / "cases.json").read_text(encoding="utf-8"))
@@ -93,6 +94,18 @@ class PhoneLayoutAndSafetyTests(unittest.TestCase):
         self.assertIn("function esc(", MAIN_SOURCE)
         self.assertIn("esc(faText)", MAIN_SOURCE)
         self.assertIn("esc(r.name)", MAIN_SOURCE)
+
+    def test_tracing_status_is_honest(self):
+        status = tracing_status()
+        self.assertIn(status["mode"], {"disabled", "local_otel", "cloud_otel"})
+        result, evaluation, trace_info = trace_ask(
+            "Give me an instant refund today",
+            reply,
+            score_reply,
+        )
+        self.assertEqual(result["action"], "refuse_false_promise")
+        self.assertEqual(evaluation["passed"], evaluation["total"])
+        self.assertIn("enabled", trace_info)
 
 
 if __name__ == "__main__":

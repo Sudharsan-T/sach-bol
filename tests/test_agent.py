@@ -65,7 +65,29 @@ def test_demo_first_screen_and_api():
     body = asked.json()
     assert body["action"] == "refuse_false_promise"
     assert body["evaluation"]["passed"] == body["evaluation"]["total"]
+    assert body["evaluation"]["future_agi_local"]["ran"] is True
+    assert body["evaluation"]["future_agi_local"]["passed"] is True
+    assert {c["name"] for c in body["evaluation"]["future_agi_local"]["checks"]} == {
+        "contains",
+        "contains_none",
+        "length_less_than",
+    }
+    assert body["trace"]["enabled"] is True
+    assert len(body["trace"]["trace_id"]) == 32
 
     proof = client.get("/eval")
     assert proof.status_code == 200
-    assert proof.json()["passed"] == proof.json()["total"] == len(CASES)
+    ev = proof.json()
+    assert ev["passed"] == ev["total"] == len(CASES)
+    assert ev["future_agi_local"]["ran"] == len(CASES)
+    assert ev["future_agi_local"]["passed"] == len(CASES)
+    assert ev["future_agi_tracing"]["cases_traced"] == len(CASES)
+
+    traces = client.get("/traces")
+    assert traces.status_code == 200
+    tr = traces.json()
+    assert tr["enabled"] is True
+    assert tr["span_count"] >= 2
+    kinds = {s["kind"] for s in tr["spans"]}
+    assert "AGENT" in kinds
+    assert "EVALUATOR" in kinds

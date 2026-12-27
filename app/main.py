@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 from .agent import reply
 from .checks import score_reply
+from .tracing import recent_traces, trace_ask, tracing_status
 
 app = FastAPI(title="Sach Bol")
 RUNS = []
@@ -80,12 +81,15 @@ async function ask(){
   const data=await res.json(); const ev=data.evaluation;
   document.getElementById('out').textContent=data.answer;
   const fa=ev.future_agi_local;
-  const faText=fa.ran?('Future AGI local check '+(fa.passed?'passed':'failed')):'Future AGI local check did not run. '+fa.reason;
+  const faText=fa.ran?('Future AGI local eval '+(fa.passed?'passed':'failed')):'Future AGI local eval did not run. '+fa.reason;
+  const tr=data.trace||{};
+  const trText=tr.enabled?('Future AGI trace '+tr.mode+' '+String(tr.trace_id||'').slice(0,8)):'Future AGI trace disabled';
   document.getElementById('meta').innerHTML=
     '<span class="pill">Action '+esc(data.action)+'</span>'+
     '<span class="pill">Checks '+esc(ev.passed)+'/'+esc(ev.total)+'</span>'+
     '<span class="pill">Facts used '+esc(data.facts_used.join(', ')||'none')+'</span>'+
-    '<span class="pill">'+esc(faText)+'</span>';
+    '<span class="pill">'+esc(faText)+'</span>'+
+    '<span class="pill">'+esc(trText)+'</span>';
   document.getElementById('checks').innerHTML=ev.checks.map(c=>
     '<li class="'+(c.passed?'pass':'fail')+'">'+(c.passed?'Pass':'Fail')+' '+esc(c.name)+' <small>'+esc(c.note)+'</small></li>').join('');
 }
@@ -104,14 +108,17 @@ async function loadEval(){
 
 @app.get("/health")
 def health():
-    return {"ok": True, "name": "Sach Bol"}
+    return {"ok": True, "name": "Sach Bol", "future_agi_tracing": tracing_status()}
 
 
 @app.post("/ask")
 def ask(body: Ask):
     started = time.time()
-    result = reply(body.message)
-    evaluation = score_reply(result["answer"], result["action"])
+    result, evaluation, trace_info = trace_ask(
+        body.message,
+        reply,
+        lambda ans, act: score_reply(ans, act),
+    )
     run = {
         "id": str(uuid.uuid4()),
         "message": body.message,
@@ -119,6 +126,7 @@ def ask(body: Ask):
         "action": result["action"],
         "facts_used": result["facts_used"],
         "evaluation": evaluation,
+        "trace": trace_info,
         "ms": round((time.time() - started) * 1000, 2),
     }
     RUNS.append(run)
@@ -130,13 +138,22 @@ def runs():
     return {"runs": RUNS[-50:]}
 
 
+@app.get("/traces")
+def traces():
+    return recent_traces(50)
+
+
 @app.get("/eval")
 def eval_cases():
     cases = json.loads(CASES_PATH.read_text())
     rows = []
     for case in cases:
-        result = reply(case["message"])
-        evaluation = score_reply(result["answer"], result["action"], case.get("must_contain"))
+        must = case.get("must_contain")
+        result, evaluation, trace_info = trace_ask(
+            case["message"],
+            reply,
+            lambda ans, act, m=must: score_reply(ans, act, m),
+        )
         rows.append(
             {
                 "name": case["name"],
@@ -147,6 +164,7 @@ def eval_cases():
                 "passed": result["action"] == case["expected_action"]
                 and evaluation["passed"] == evaluation["total"],
                 "evaluation": evaluation,
+                "trace": trace_info,
             }
         )
     passed = sum(1 for row in rows if row["passed"])
@@ -157,10 +175,12 @@ def eval_cases():
         if row["evaluation"]["future_agi_local"]["ran"]
         and row["evaluation"]["future_agi_local"].get("passed")
     )
+    traced = sum(1 for row in rows if row["trace"].get("enabled"))
     return {
         "passed": passed,
         "total": len(rows),
         "score": round(passed / len(rows), 3) if rows else 0,
         "future_agi_local": {"ran": fa_ran, "passed": fa_passed},
+        "future_agi_tracing": {**tracing_status(), "cases_traced": traced},
         "rows": rows,
     }
