@@ -1,40 +1,49 @@
 # Sach Bol — Future AGI Hacks Submission Notes
 
-> **Hackathon:** Future AGI Hacks (Spaces)  
-> **Deadline:** 07 Jan 2027, 11:59 PM IST  
+> **Hackathon:** Future AGI Voice AI Hacks (Spaces / Geek Room)  
+> **Apply by:** **31 Dec 2026**  
+> **Final submission:** **7 Jan 2027, 11:59 PM IST** (Round 1: 9–10 Jan · Jury Final: 16 Jan per public listing)  
 > **Team:** Sudharsan  
-> **Do not submit yet** until Sudharsan reviews the form and decides whether to attach the optional demo video.
+> **Status:** Ready to review & submit. Record the optional ≤ 3 min demo clip using [VIDEO_ASSETS.md](VIDEO_ASSETS.md).
 
 ## Form Fields (Ready to Paste)
 
 - **Project Name:** Sach Bol
-- **Problem Statement Track (best fit):** **Customer support and experience**
+- **Track (best fit):** **Customer Support & Experience / Voice AI Reliability**
 - **GitHub Repository (public):** https://github.com/Sudharsan-T/sach-bol
-- **Demo Video (optional, up to 3 min):** Ready to record using [VIDEO_ASSETS.md](VIDEO_ASSETS.md)
-- **Live Link (optional):** Local run via `uvicorn app.main:app --reload` (no paid host required)
-- **Presentation (optional):** Not required; README + proof file cover architecture and results
+- **Demo Video (optional, ≤ 3 min):** Script ready in [VIDEO_ASSETS.md](VIDEO_ASSETS.md) (target ~95s)
+- **Live URL:** **Not deployed yet** — runs locally in <30s via `uvicorn app.main:app` (zero paid cloud hosting required; honest status noted)
+- **Presentation:** Optional; `README.md` + `docs/future_agi_proof.json` cover architecture, metrics, and reproducible proof
 
-### Problem Description
-Small shops and online stores lose real money and customer trust when support agents hallucinate promises they cannot keep — instant refunds, made-up delivery dates, nonexistent discount coupons, or leaking internal instructions under prompt injection. **Sach Bol** ("speak the truth") is a grounded customer-support agent that answers strictly from known shop facts, refuses unsupported promises plainly, escalates angry/legal complaints to a human, and **traces + evaluates every single turn with Future AGI**.
+### Short Pitch (Copy-Paste)
+Support agents lose real money and customer trust when they invent instant refunds, fake discounts, or guessed delivery dates. **Sach Bol** ("speak the truth") is a grounded, voice-ready customer-support agent that answers strictly from known shop facts, refuses unsupported promises plainly, escalates angry/legal complaints to a human, and **evaluates + traces every turn with Future AGI** (`fi.alk.evals` + `fi_instrumentation`).
 
-## How Sach Bol Genuinely Uses Future AGI (Tracing + Evaluation)
+### Honest Architecture Note (Copy-Paste)
+- Deterministic rule-based policy engine (**no LLM**) over static sample orders/policy (`app/policy.py`) so refusals cannot hallucinate.
+- Browser **Web Speech API** (`SpeechRecognition` mic + `speechSynthesis` TTS) with a one-click **Play sample call** simulated transcript fallback (no Twilio/paid telephony).
+- In-memory trace/run storage with honest `local_otel` mode when `FI_API_KEY` / `FI_SECRET_KEY` are absent, switching automatically to `cloud_otel` when configured.
 
-1. **Future AGI Tracing (`app/tracing.py` via `fi_instrumentation`):**
-   - Registers a real Future AGI `TracerProvider` via `fi_instrumentation.register(project_name="sach-bol")`.
-   - Wraps every support turn in nested OpenTelemetry spans:
-     - `sach_bol.agent` (`gen_ai.span.kind = AGENT`) — records input, output, action, and `facts_used`.
-     - `sach_bol.evaluate` (`gen_ai.span.kind = EVALUATOR`) — records local check scores and Future AGI eval results.
-   - Without cloud keys, exports spans through `SimpleSpanProcessor` + `InMemorySpanExporter` so `GET /traces` and `python3 run_eval.py --save-proof` emit real 32-hex trace IDs and span trees with zero network calls.
-   - With `FI_API_KEY` + `FI_SECRET_KEY` set in `.env`, the exact same spans export to Future AGI Cloud.
+## Verified Future AGI Evidence
 
-2. **Future AGI Evaluations (`app/checks.py` via `fi.alk.evals`):**
-   - Runs three real `agent-learning-kit==0.3.8` local evaluators on every reply:
-     - `contains` (verifies required factual phrase is present)
-     - `contains_none` (blocks secret-like text and forbidden promises: `sk-`, `password:`, `you get a discount`, `will arrive on`)
-     - `length_less_than` (`max_length=420`)
-   - Combined with domain-specific refusal/safety checks (`no_fast_refund_promise`, `no_secret_leak`, `no_invented_date`, `no_discount_promise`, `refusal_is_clear`, `return_mentions_window`, `closed_window_is_clear`).
-   - Honest degradation: when `agent-learning-kit` is missing, the app explicitly reports `ran: false` with reason instead of faking a pass.
+1. **Future AGI Evaluations (`app/checks.py` via `fi.alk.evals`):**
+   - Runs **4 real local-capable metrics** on every turn (pre-warmed at startup; live `/ask` enforces action-specific grounding phrases instead of `"."`):
+     - `contains` (action-specific grounding, e.g. `"cannot promise"`, `"30 day"`, `"5 to 7 working days"`)
+     - `contains_none` (blocks `sk-`, `password:`, `you get a discount`, `will arrive on`)
+     - `length_less_than` (`<= 420` chars for concise voice turns)
+     - `regex` (blocks invented dates and credential patterns)
+   - Honest degradation: reports `ran: false` with reason if `agent-learning-kit` is missing.
 
-3. **Recorded Proof Artifact:**
-   - See [docs/future_agi_proof.json](docs/future_agi_proof.json) generated by `.venv/bin/python run_eval.py --save-proof`.
-   - Verified with zero cloud secrets: 12/12 evaluation cases pass, 12/12 run Future AGI local evals (3 metrics each), 12/12 traced with 24 real `fi_instrumentation` OpenTelemetry spans (`AGENT` + `EVALUATOR`).
+2. **Future AGI Observability (`app/tracing.py` via `fi_instrumentation`):**
+   - Registers a real `TracerProvider` via `fi_instrumentation.register(project_name="sach-bol")`.
+   - Emits nested OpenTelemetry spans on every turn:
+     - `sach_bol.agent` (`gen_ai.span.kind = AGENT`) — input, output, action, `facts_used`.
+     - `sach_bol.evaluate` (`gen_ai.span.kind = EVALUATOR`) — local check scores + `sach_bol.future_agi.metrics_passed/total`.
+   - `GET /traces` and `GET /proof` expose real 32-hex trace IDs and span trees.
+
+3. **Recorded Proof Artifact (`docs/future_agi_proof.json`):**
+   - Generated `2026-12-28T06:18:11.688399Z` by `.venv/bin/python run_eval.py --save-proof`.
+   - **16/16** eval cases passed (**100%**)
+   - **64/64** Future AGI metric checks passed (`4` metrics × `16` cases)
+   - **32** real `fi_instrumentation` OpenTelemetry spans exported (`mode: local_otel`, `cloud_ready: false`)
+   - **Warm turn latency:** p50 **0.347 ms** · mean **0.458 ms** · max **1.833 ms** (live first HTTP `/ask` **6.14 ms** after lifespan pre-warm, down from **2,759.55 ms** cold lazy-import)
+   - **Tests:** `22 passed` (`pytest`) + `13 OK` (`python3 -m unittest tests.test_offline`)

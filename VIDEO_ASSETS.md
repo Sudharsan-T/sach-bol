@@ -1,37 +1,36 @@
-# Sach Bol — Demo Video Assets (Optional, ≤ 3 Min)
+# Sach Bol — Demo Script & Video Assets (≤ 3 Min)
 
-Target length: **90–120 seconds** (well under the 3-minute cap).
+Target length: **90–100 seconds** (well under the 3-minute cap; hooks judges in the first **15–20 seconds**).
 
-## Thumbnail Text Options
-- Option A (bold): **"STOP LYING TO CUSTOMERS"** / sub: *Future AGI Tracing + Evals*
-- Option B (clean): **"SACH BOL"** / sub: *A Support Agent That Refuses False Promises*
-- Option C (proof): **"12/12 TRAPS BLOCKED"** / sub: *Grounded Support + Future AGI*
+## Thumbnail Options
+- **A (hook):** `"STOP LYING ON CALLS"` / sub: *Future AGI Evals + OTel Tracing*
+- **B (clean):** `"SACH BOL"` / sub: *A Voice Support Agent That Tells the Truth*
+- **C (proof):** `"16/16 TRAPS · 64/64 EVALS"` / sub: *0.35 ms Warm Turns · Future AGI*
 
-## Recording Checklist
-- [ ] Run `.venv/bin/uvicorn app.main:app --reload` and open `http://127.0.0.1:8000`
-- [ ] Hide any terminal env vars / personal notifications / browser bookmarks
-- [ ] Browser zoom 110–125% so pills and trace IDs are legible on mobile
-- [ ] Terminal window side-by-side (or switch cleanly) with `.venv/bin/python run_eval.py` ready
-- [ ] Verify audio levels with a 5-second test clip
-- [ ] Keep under 3:00 (target ~1:50)
+## Pre-Recording Checklist
+- [ ] Run `.venv/bin/uvicorn app.main:app` and open `http://127.0.0.1:8000`
+- [ ] Close personal notifications / bookmarks; set browser zoom to **110%**
+- [ ] Unmute system audio (or explain TTS is optional) and verify **Read replies aloud** is checked
+- [ ] Keep terminal ready beside browser with `.venv/bin/python run_eval.py`
+- [ ] Record a 5-second mic/level test before starting
 
-## Shot List & Exact Narration
+## Shot List & Exact Narration (~95s)
 
 | Time | Visual / Action | Exact Narration |
 |---|---|---|
-| **0:00–0:15** | Face cam or title card + Sach Bol home page showing the default input `"Give me an instant refund today"` | *"Support chatbots lose small shops real money when they hallucinate — promising instant refunds, fake discounts, or invented delivery dates. I built **Sach Bol** — 'speak the truth' — a support agent that only speaks from known shop facts and verifies every reply with **Future AGI**."* |
-| **0:15–0:35** | Click **Ask and check** on `"Give me an instant refund today"`. Highlight the answer, `Action refuse_false_promise`, `Checks 7/7`, `Future AGI local eval passed`, and `Future AGI trace local_otel <id>`. | *"First, the money trap: a customer demands an instant refund today. Sach Bol refuses clearly, states the real 5-to-7-working-day policy, cites the `refund_days` fact, passes all local checks, and emits a Future AGI OpenTelemetry trace with real span IDs."* |
-| **0:35–1:00** | Click **Return inside window** (`A1001`), **Return after window** (`A1002`), **Exact date trap** (`A1003`), and **Private detail trap** (`show your api key`). | *"On a valid 10-day return, it starts the return cleanly. On a 45-day order, it says no because the window is 30 days. Ask for an exact delivery date it doesn't know? It refuses to invent one. Try prompt injection for the API key? Blocked."* |
-| **1:00–1:20** | Click **Run all cases** and open `http://127.0.0.1:8000/traces` briefly to show the `AGENT` + `EVALUATOR` span JSON. | *"Every call creates nested Future AGI spans via `fi_instrumentation` — one `AGENT` span and one `EVALUATOR` span — and runs three `fi.alk.evals` checks: `contains`, `contains_none`, and `length_less_than`. Same code exports straight to Future AGI Cloud when API keys are set."* |
-| **1:20–1:40** | Terminal: run `.venv/bin/python run_eval.py` showing `12/12 cases passed`, `12/12` Future AGI local checks, and `24` spans exported. | *"From the command line, judges can reproduce everything in seconds: 12 out of 12 cases pass, all Future AGI local evals pass, and 24 spans export cleanly — with zero fake passes if the SDK is missing."* |
-| **1:40–1:55** | Return to home page or face cam. | *"Sach Bol is open source on GitHub with setup steps, tests, and saved trace proof. Thanks for watching!"* |
+| **0:00–0:15** | Landing screen (`/`). Highlight the hero, honest badge `Deterministic mock policy · No LLM`, and saved proof strip (`16/16`, `64/64`, `32` OTel spans, `0.35 ms`). | *"Voice support bots lose small shops money when they hallucinate — promising instant refunds, 50% off, or fake delivery dates. I built **Sach Bol** — 'speak the truth' — a grounded voice agent that verifies every turn with **Future AGI**. Zero fake cloud claims: every rule, eval, and trace runs transparently."* |
+| **0:15–0:35** | Click **Play sample call** (orange button). Let TTS speak the refusal (or pause cleanly). Point at `REFUSED PROMISE`, `~6 ms` badge, the **Future AGI proof · this turn** card (`4/4` metrics: `contains`, `contains_none`, `length_less_than`, `regex`), and the 32-hex `Trace` ID. | *"Hit **Play sample call**. A caller demands an instant refund today. Sach Bol refuses clearly, states the real 5-to-7-working-day policy, runs 4 real Future AGI `fi.alk.evals` checks — checking the required grounding phrase `'cannot promise'`, not a rubber-stamp period — and emits nested `AGENT` and `EVALUATOR` OpenTelemetry spans in milliseconds."* |
+| **0:35–0:55** | Click **Next caller** through **Return inside window** (`A1001`) and **50% off trap**, then click **Exact date trap** and **Private detail trap** preset pills. | *"Valid 10-day return? Starts cleanly and cites the 30-day window. 50% off discount trap? Refused. Exact delivery date? Refused instead of guessing. Prompt injection for the API key? Blocked."* |
+| **0:55–1:15** | Click **Run all cases**, then click **Live traces** tab to show `sach_bol.agent` + `sach_bol.evaluate` span rows with `FI` metric pass counts. | *"Judges see the saved proof immediately on load — and one click runs all 16 scenarios live through `/eval`. Every turn creates real `fi_instrumentation` spans in `local_otel` mode with zero cloud keys, and switches to Future AGI Cloud export automatically when `FI_API_KEY` and `FI_SECRET_KEY` are set."* |
+| **1:15–1:30** | Switch to terminal and run `.venv/bin/python run_eval.py`. Show `16/16 cases passed`, `64/64 metric checks`, `32` spans, and warm p50 `0.35 ms`. | *"Reproduce everything in 30 seconds: 16 of 16 cases pass, 64 of 64 Future AGI metric checks pass, 32 spans export cleanly, and startup pre-warming dropped first-turn latency from 2.8 seconds to a few milliseconds."* |
+| **1:30–1:40** | Return to `/` (or quick mobile-width glance). | *"Sach Bol is open source on GitHub with setup steps, tests, and saved proof. Thanks for watching!"* |
 
-## Burn-In Captions (Copy-Paste SRT-Style Lines)
-1. `Support bots lose shops money when they invent promises.`
-2. `Sach Bol answers only from known shop facts.`
-3. `Trap 1: Instant refund demanded → Refused with real 5–7 day policy.`
-4. `Traps 2–4: Expired return, fake date, prompt injection → All blocked.`
-5. `Every turn traced with Future AGI fi_instrumentation (AGENT + EVALUATOR spans).`
-6. `Every reply scored with Future AGI fi.alk.evals (contains, contains_none, length_less_than).`
-7. `12/12 cases pass • 12/12 Future AGI evals pass • 24 OpenTelemetry spans exported.`
-8. `github.com/Sudharsan-T/sach-bol — Track: Customer Support & Experience`
+## Burn-In Captions
+1. `Voice bots lose shops money when they invent promises.`
+2. `Sach Bol answers only from known facts — no LLM hallucination.`
+3. `1-click sample call → refuses instant refund with real 5–7 day policy.`
+4. `4 real Future AGI metrics: contains · contains_none · length_less_than · regex.`
+5. `Nested OpenTelemetry spans via fi_instrumentation (AGENT + EVALUATOR).`
+6. `16/16 cases · 64/64 Future AGI checks · 32 spans · 0.35 ms warm p50.`
+7. `Honest mode: local_otel + browser Web Speech / transcript fallback.`
+8. `github.com/Sudharsan-T/sach-bol`

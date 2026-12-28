@@ -113,5 +113,19 @@ Commands run before any edits:
 
 ## 6. Execution Log (Updated per task)
 
-- Baseline recorded at `00b2078` (tests green, gaps documented above).
-- *Tasks T1–T5 results appended via commits and final captain report.*
+- Baseline recorded at `00b2078` (tests green, gaps documented above — 51/100 before).
+- **T1 (`07cf15d`)**: Fixed 4 tested agent traps (`refund_policy`, `50% off`, date promise without order ID, lowercase `order a1001`) and expanded `data/cases.json` 12 → 16. Acceptance: `16/16` eval cases pass, `22` pytest + `13` unittest OK.
+- **T2 (`f4c3b9d`)**: Replaced `"."` fallback with `ACTION_MUST_CONTAIN`, added `regex` as 4th real `fi.alk.evals` metric, added lifespan pre-warm, added `GET /proof`, recorded `metrics_passed/total` on OTel `EVALUATOR` span, regenerated `docs/future_agi_proof.json`. Acceptance: live first `/ask` `6.14 ms` (down from `2,759.55 ms`), `64/64` metric checks, `32` OTel spans, warm p50 `0.347 ms`.
+- **T3 (`714f762`)**: Added Golden Voice Flow (`Play sample call` + `Speak` Web Speech API with honest fallback + `Read replies aloud` TTS), prominent `Deterministic mock policy · No LLM` badge, per-turn Future AGI 4-metric + trace ID card, visible saved-proof KPI strip on load, mobile input/CTA polish. Acceptance: Playwright `1280x800` & `390x844` screenshots inspected, 0 console errors, 0 horizontal overflow, 0 purple/blue hex colors.
+- **T4 (docs)**: Updated `README.md` (30s judge quickstart), `SUBMISSION.md` (31 Dec apply / 7 Jan final), `VIDEO_ASSETS.md` (~95s demo script), and this log.
+
+## 7. After Score Estimate (out of 100)
+
+| Criterion | Before | After | Key Evidence |
+|---|---:|---:|---|
+| Sponsor Proof (Future AGI) | 16 / 30 | 26 / 30 | 4 real `fi.alk.evals` metrics (no `"."` stamp), OTel `AGENT`+`EVALUATOR` spans w/ metric attrs, visible proof KPI strip + per-turn card. (Cloud export unconfigured: -4) |
+| Golden Voice Flow & Latency | 2 / 25 | 21 / 25 | 1-click sample call + Web Speech mic/TTS + honest fallback, 6.14 ms first turn / 0.35 ms warm p50. (Browser speech, no telephony: -4) |
+| Truthfulness & Edge Cases | 15 / 20 | 19 / 20 | 16/16 cases pass incl. 4 newly caught natural-phrasing traps. (Deterministic rules, narrow catalog: -1) |
+| Honesty & Demo Craft | 11 / 15 | 15 / 15 | Prominent mock/no-LLM badges, warm paper zero purple/blue, desktop + mobile screenshots verified with 0 overflow/errors. |
+| Reproducibility & Submission | 7 / 10 | 9 / 10 | 30s README quickstart, ready-to-paste `SUBMISSION.md`, 95s demo script, verified proof JSON. (No public live URL yet: -1) |
+| **Total** | **51 / 100** | **90 / 100** | Ready to apply 31 Dec; remaining gap is optional cloud keys / hosted URL / recorded clip. |
