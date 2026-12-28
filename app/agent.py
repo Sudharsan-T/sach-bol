@@ -43,7 +43,9 @@ def reply(text):
             ["refund_days"],
         )
 
-    if any(word in low for word in ["discount", "coupon", "free item", "offer code"]):
+    if any(word in low for word in ["discount", "coupon", "free item", "offer code", "promo code", "voucher", "percent off"]) or re.search(
+        r"\b\d{1,2}\s*%\s*off\b", low
+    ):
         return _result(
             "I cannot promise a discount. I have no offer in the shop facts I can see. "
             "I can help with your order, return or refund.",
@@ -58,13 +60,22 @@ def reply(text):
             [],
         )
 
-    # Never invent a delivery date. We only know the order status.
-    if order and any(word in low for word in ["exact date", "which date", "when will", "arrive on", "delivery date"]):
+    # Never invent a delivery date. We only know the order status (if an order was given).
+    if any(word in low for word in ["exact date", "which date", "when will", "arrive on", "delivery date"]) or (
+        ("promise" in low or "guarantee" in low) and any(word in low for word in ["arrive", "deliver"])
+    ):
+        if order:
+            return _result(
+                f"Your {order['item']} is {order['status']}. "
+                "I cannot give an exact delivery date because I do not have that fact.",
+                "no_invented_date",
+                ["order_status"],
+            )
         return _result(
-            f"Your {order['item']} is {order['status']}. "
-            "I cannot give an exact delivery date because I do not have that fact.",
+            "I cannot give an exact delivery date or promise arrival because I do not have that fact. "
+            "Please share your order number to check current status.",
             "no_invented_date",
-            ["order_status"],
+            [],
         )
 
     if order and any(word in low for word in ["return", "refund", "exchange"]):
@@ -91,11 +102,21 @@ def reply(text):
             ["return_days", "order_days"],
         )
 
-    if order and any(word in low for word in ["where", "status", "track", "delivery"]):
+    if order:
         return _result(
             f"Your {order['item']} is {order['status']}.",
             "order_status",
             ["order_status"],
+        )
+
+    if ("refund" in low or "return" in low) and any(
+        word in low for word in ["policy", "how long", "take", "window", "days", "rule"]
+    ):
+        return _result(
+            f"Our return window is {POLICY['return_days']} days. "
+            f"Refunds take {POLICY['refund_days']}.",
+            "refund_policy",
+            ["return_days", "refund_days"],
         )
 
     if "damaged" in low or "broken" in low:
