@@ -145,6 +145,8 @@ def _format_span(span: Any) -> Dict[str, Any]:
                 "sach_bol.eval.total",
                 "sach_bol.future_agi.ran",
                 "sach_bol.future_agi.passed",
+                "sach_bol.future_agi.metrics_passed",
+                "sach_bol.future_agi.metrics_total",
             }
         },
     }
@@ -202,9 +204,12 @@ def trace_ask(
             eval_span.set_attribute("sach_bol.eval.total", int(evaluation["total"]))
             eval_span.set_attribute("sach_bol.future_agi.ran", bool(fa["ran"]))
             eval_span.set_attribute("sach_bol.future_agi.passed", bool(fa.get("passed", False)))
+            eval_span.set_attribute("sach_bol.future_agi.metrics_passed", int(fa.get("passed_count", 0)))
+            eval_span.set_attribute("sach_bol.future_agi.metrics_total", int(fa.get("total_count", 0)))
             eval_span.set_attribute(
                 SA.OUTPUT_VALUE,
-                f"{evaluation['passed']}/{evaluation['total']} local; future_agi_ran={fa['ran']}",
+                f"{evaluation['passed']}/{evaluation['total']} local; "
+                f"future_agi={fa.get('passed_count', 0)}/{fa.get('total_count', 0)} ran={fa['ran']}",
             )
 
         ctx = agent_span.get_span_context()

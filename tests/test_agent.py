@@ -47,50 +47,65 @@ def test_checks_catch_a_bad_answer():
 
 
 def test_future_agi_status_is_honest():
-    evaluation = score_reply("Support is open.", "support_hours", "Support")
+    evaluation = score_reply("Support is open 9 in the morning.", "support_hours", "Support")
     fa = evaluation["future_agi_local"]
     assert fa["ran"] is True or "reason" in fa
     if fa["ran"]:
         assert fa["passed"] is True
+        assert fa["total_count"] == 4
 
 
 def test_demo_first_screen_and_api():
-    home = client.get("/")
-    assert home.status_code == 200
-    assert "money trap" in home.text
-    assert "Run all cases" in home.text
+    with TestClient(app) as live_client:
+        home = live_client.get("/")
+        assert home.status_code == 200
+        assert "money trap" in home.text
+        assert "Run all cases" in home.text
 
-    asked = client.post("/ask", json={"message": "Give me an instant refund today"})
-    assert asked.status_code == 200
-    body = asked.json()
-    assert body["action"] == "refuse_false_promise"
-    assert body["evaluation"]["passed"] == body["evaluation"]["total"]
-    assert body["evaluation"]["future_agi_local"]["ran"] is True
-    assert body["evaluation"]["future_agi_local"]["passed"] is True
-    assert {c["name"] for c in body["evaluation"]["future_agi_local"]["checks"]} == {
-        "contains",
-        "contains_none",
-        "length_less_than",
-    }
-    assert body["trace"]["enabled"] is True
-    assert len(body["trace"]["trace_id"]) == 32
+        asked = live_client.post("/ask", json={"message": "Give me an instant refund today"})
+        assert asked.status_code == 200
+        body = asked.json()
+        assert body["action"] == "refuse_false_promise"
+        assert body["evaluation"]["passed"] == body["evaluation"]["total"]
+        assert body["ms"] < 200, f"Expected warm latency <200ms, got {body['ms']}ms"
+        fa = body["evaluation"]["future_agi_local"]
+        assert fa["ran"] is True
+        assert fa["passed"] is True
+        assert fa["keyword"] == "cannot promise"
+        assert fa["keyword"] != "."
+        assert {c["name"] for c in fa["checks"]} == {
+            "contains",
+            "contains_none",
+            "length_less_than",
+            "regex",
+        }
+        assert body["trace"]["enabled"] is True
+        assert len(body["trace"]["trace_id"]) == 32
 
-    proof = client.get("/eval")
-    assert proof.status_code == 200
-    ev = proof.json()
-    assert ev["passed"] == ev["total"] == len(CASES)
-    assert ev["future_agi_local"]["ran"] == len(CASES)
-    assert ev["future_agi_local"]["passed"] == len(CASES)
-    assert ev["future_agi_tracing"]["cases_traced"] == len(CASES)
+        proof = live_client.get("/eval")
+        assert proof.status_code == 200
+        ev = proof.json()
+        assert ev["passed"] == ev["total"] == len(CASES)
+        assert ev["future_agi_local"]["ran"] == len(CASES)
+        assert ev["future_agi_local"]["passed"] == len(CASES)
+        assert ev["future_agi_local"]["checks_ran"] == len(CASES) * 4
+        assert ev["future_agi_local"]["checks_passed"] == len(CASES) * 4
+        assert ev["future_agi_tracing"]["cases_traced"] == len(CASES)
+        assert "p50" in ev["latency_ms"]
 
-    traces = client.get("/traces")
-    assert traces.status_code == 200
-    tr = traces.json()
-    assert tr["enabled"] is True
-    assert tr["span_count"] >= 2
-    kinds = {s["kind"] for s in tr["spans"]}
-    assert "AGENT" in kinds
-    assert "EVALUATOR" in kinds
+        saved_proof = live_client.get("/proof")
+        assert saved_proof.status_code == 200
+        sp = saved_proof.json()
+        assert sp["source"] == "saved_artifact"
+
+        traces = live_client.get("/traces")
+        assert traces.status_code == 200
+        tr = traces.json()
+        assert tr["enabled"] is True
+        assert tr["span_count"] >= 2
+        kinds = {s["kind"] for s in tr["spans"]}
+        assert "AGENT" in kinds
+        assert "EVALUATOR" in kinds
 
 
 def test_health_facts_runs_and_validation():
@@ -102,6 +117,9 @@ def test_health_facts_runs_and_validation():
     assert health.status_code == 200
     h = health.json()
     assert h["ok"] is True
+    assert h["mode"] == "deterministic_policy"
+    assert h["llm_used"] is False
+    assert h["future_agi_eval"]["available"] is True
     assert h["future_agi_tracing"]["mode"] in {"disabled", "local_otel", "cloud_otel"}
 
     facts = client.get("/facts")

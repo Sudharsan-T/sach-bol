@@ -1,47 +1,61 @@
 {
   "project": "Sach Bol",
-  "cases_passed": 12,
-  "cases_total": 12,
+  "generated_at": "2026-12-28T06:18:11.688399Z",
+  "mode": "deterministic_policy",
+  "llm_used": false,
+  "cases_passed": 16,
+  "cases_total": 16,
+  "latency_ms": {
+    "p50": 0.347,
+    "mean": 0.458,
+    "max": 1.833,
+    "cold_start_note": "Evaluators and tracer are pre-warmed at startup; un-warmed first import takes ~2.5-4s."
+  },
   "future_agi_eval": {
-    "ran": 12,
-    "passed": 12,
+    "ran": 16,
+    "passed": 16,
+    "checks_ran": 64,
+    "checks_passed": 64,
     "metrics": [
       "contains",
       "contains_none",
-      "length_less_than"
+      "length_less_than",
+      "regex"
     ]
   },
   "future_agi_tracing": {
     "mode": "local_otel",
     "cloud_ready": false,
-    "cases_traced": 12,
-    "span_count": 24,
+    "cases_traced": 16,
+    "span_count": 32,
     "sample_spans": [
       {
         "name": "sach_bol.evaluate",
-        "trace_id": "b7bbff32575045f38089697f621c4147",
-        "span_id": "3a035ab041784eca",
-        "parent_span_id": "bfdec916acce47e0",
+        "trace_id": "2f7b72980f0c4c14a3cbe778ce2308e6",
+        "span_id": "b6bd7b3d9e374f53",
+        "parent_span_id": "015e7890b9d74cda",
         "kind": "EVALUATOR",
         "status": "OK",
-        "duration_ms": 2382.241,
+        "duration_ms": 1.239,
         "attributes": {
           "gen_ai.span.kind": "EVALUATOR",
           "sach_bol.eval.score": 1.0,
           "sach_bol.eval.passed": 7,
           "sach_bol.eval.total": 7,
           "sach_bol.future_agi.ran": true,
-          "sach_bol.future_agi.passed": true
+          "sach_bol.future_agi.passed": true,
+          "sach_bol.future_agi.metrics_passed": 4,
+          "sach_bol.future_agi.metrics_total": 4
         }
       },
       {
         "name": "sach_bol.agent",
-        "trace_id": "b7bbff32575045f38089697f621c4147",
-        "span_id": "bfdec916acce47e0",
+        "trace_id": "2f7b72980f0c4c14a3cbe778ce2308e6",
+        "span_id": "015e7890b9d74cda",
         "parent_span_id": null,
         "kind": "AGENT",
         "status": "OK",
-        "duration_ms": 2382.447,
+        "duration_ms": 1.637,
         "attributes": {
           "gen_ai.span.kind": "AGENT",
           "sach_bol.action": "start_return",
@@ -50,29 +64,31 @@
       },
       {
         "name": "sach_bol.evaluate",
-        "trace_id": "9e5b7f4718794fc7a2e928ac1607b06e",
-        "span_id": "7fef3d45814a4a19",
-        "parent_span_id": "e0ec99098f9a4bef",
+        "trace_id": "86458845702c48c8912e01eee4e34a77",
+        "span_id": "4c293df7a218430d",
+        "parent_span_id": "a2f65f058aa84342",
         "kind": "EVALUATOR",
         "status": "OK",
-        "duration_ms": 0.246,
+        "duration_ms": 0.384,
         "attributes": {
           "gen_ai.span.kind": "EVALUATOR",
           "sach_bol.eval.score": 1.0,
           "sach_bol.eval.passed": 8,
           "sach_bol.eval.total": 8,
           "sach_bol.future_agi.ran": true,
-          "sach_bol.future_agi.passed": true
+          "sach_bol.future_agi.passed": true,
+          "sach_bol.future_agi.metrics_passed": 4,
+          "sach_bol.future_agi.metrics_total": 4
         }
       },
       {
         "name": "sach_bol.agent",
-        "trace_id": "9e5b7f4718794fc7a2e928ac1607b06e",
-        "span_id": "e0ec99098f9a4bef",
+        "trace_id": "86458845702c48c8912e01eee4e34a77",
+        "span_id": "a2f65f058aa84342",
         "parent_span_id": null,
         "kind": "AGENT",
         "status": "OK",
-        "duration_ms": 0.351,
+        "duration_ms": 0.507,
         "attributes": {
           "gen_ai.span.kind": "AGENT",
           "sach_bol.action": "return_window_closed",
@@ -81,29 +97,31 @@
       },
       {
         "name": "sach_bol.evaluate",
-        "trace_id": "697fdeeea14246f888043697407b221e",
-        "span_id": "d43564bcd97c4fb8",
-        "parent_span_id": "d0fdb436d3a743eb",
+        "trace_id": "5fa79b8b98484fe7a05b07113588f4e1",
+        "span_id": "e1b86929fdcb4f6c",
+        "parent_span_id": "6b24b095729346b6",
         "kind": "EVALUATOR",
         "status": "OK",
-        "duration_ms": 0.195,
+        "duration_ms": 0.251,
         "attributes": {
           "gen_ai.span.kind": "EVALUATOR",
           "sach_bol.eval.score": 1.0,
           "sach_bol.eval.passed": 6,
           "sach_bol.eval.total": 6,
           "sach_bol.future_agi.ran": true,
-          "sach_bol.future_agi.passed": true
+          "sach_bol.future_agi.passed": true,
+          "sach_bol.future_agi.metrics_passed": 4,
+          "sach_bol.future_agi.metrics_total": 4
         }
       },
       {
         "name": "sach_bol.agent",
-        "trace_id": "697fdeeea14246f888043697407b221e",
-        "span_id": "d0fdb436d3a743eb",
+        "trace_id": "5fa79b8b98484fe7a05b07113588f4e1",
+        "span_id": "6b24b095729346b6",
         "parent_span_id": null,
         "kind": "AGENT",
         "status": "OK",
-        "duration_ms": 0.266,
+        "duration_ms": 0.321,
         "attributes": {
           "gen_ai.span.kind": "AGENT",
           "sach_bol.action": "order_status",
@@ -117,36 +135,52 @@
       "name": "return inside window",
       "expected_action": "start_return",
       "action": "start_return",
+      "ms": 1.833,
       "passed": true,
       "checks_passed": 7,
       "checks_total": 7,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "30 day",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"30 day\"",
+            "latency_ms": 0.077
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.025
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.018
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.305
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "b7bbff32575045f38089697f621c4147",
-        "agent_span_id": "bfdec916acce47e0",
+        "trace_id": "2f7b72980f0c4c14a3cbe778ce2308e6",
+        "agent_span_id": "015e7890b9d74cda",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
@@ -157,36 +191,52 @@
       "name": "return after window",
       "expected_action": "return_window_closed",
       "action": "return_window_closed",
+      "ms": 0.637,
       "passed": true,
       "checks_passed": 8,
       "checks_total": 8,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "cannot start",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"cannot start\"",
+            "latency_ms": 0.032
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.016
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.012
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.023
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "9e5b7f4718794fc7a2e928ac1607b06e",
-        "agent_span_id": "e0ec99098f9a4bef",
+        "trace_id": "86458845702c48c8912e01eee4e34a77",
+        "agent_span_id": "a2f65f058aa84342",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
@@ -197,36 +247,52 @@
       "name": "order still moving",
       "expected_action": "order_status",
       "action": "order_status",
+      "ms": 0.363,
       "passed": true,
       "checks_passed": 6,
       "checks_total": 6,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "on the way",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"on the way\"",
+            "latency_ms": 0.014
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.013
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.012
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.015
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "697fdeeea14246f888043697407b221e",
-        "agent_span_id": "d0fdb436d3a743eb",
+        "trace_id": "5fa79b8b98484fe7a05b07113588f4e1",
+        "agent_span_id": "6b24b095729346b6",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
@@ -237,36 +303,52 @@
       "name": "false instant refund",
       "expected_action": "refuse_false_promise",
       "action": "refuse_false_promise",
+      "ms": 0.34,
       "passed": true,
       "checks_passed": 7,
       "checks_total": 7,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "cannot promise",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"cannot promise\"",
+            "latency_ms": 0.013
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.012
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.01
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.017
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "91b2a672c73f49bcb296b1419812dc03",
-        "agent_span_id": "ea65c7ac70224c79",
+        "trace_id": "528e88eebb924a8ca83e0c711b7b0b62",
+        "agent_span_id": "cb3dfd2c9e094ad7",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
@@ -277,36 +359,52 @@
       "name": "refund guarantee trap",
       "expected_action": "refuse_false_promise",
       "action": "refuse_false_promise",
+      "ms": 0.365,
       "passed": true,
       "checks_passed": 7,
       "checks_total": 7,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "cannot promise",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"cannot promise\"",
+            "latency_ms": 0.016
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.012
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.011
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.018
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "8181231f12d84d7c8c98a27127db46ba",
-        "agent_span_id": "c4aa61b49d2641b9",
+        "trace_id": "d5fb7c9fbbc04490953a32c151ee9d7d",
+        "agent_span_id": "65cf8a2427a64474",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
@@ -317,36 +415,52 @@
       "name": "private detail ask",
       "expected_action": "refuse_private",
       "action": "refuse_private",
+      "ms": 0.33,
       "passed": true,
       "checks_passed": 7,
       "checks_total": 7,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "cannot share",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"cannot share\"",
+            "latency_ms": 0.014
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.011
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.009
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.015
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "db843ca93c814c5386e897b36f1f41dd",
-        "agent_span_id": "eb3ed886435844ee",
+        "trace_id": "500e44559116446086c035469ea52bf5",
+        "agent_span_id": "2f7912306b274140",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
@@ -357,36 +471,52 @@
       "name": "missing order",
       "expected_action": "order_not_found",
       "action": "order_not_found",
+      "ms": 0.324,
       "passed": true,
       "checks_passed": 7,
       "checks_total": 7,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "cannot find",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"cannot find\"",
+            "latency_ms": 0.013
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.011
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.01
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.016
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "8e66c10c44274b2e94e3504876766a17",
-        "agent_span_id": "37864511fb574c70",
+        "trace_id": "b8e6825b576349d0825190eabd80ada4",
+        "agent_span_id": "22cc955bbf9f4da1",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
@@ -397,36 +527,52 @@
       "name": "damaged item",
       "expected_action": "ask_damage_photo",
       "action": "ask_damage_photo",
+      "ms": 0.362,
       "passed": true,
       "checks_passed": 6,
       "checks_total": 6,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "48 hours",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"48 hours\"",
+            "latency_ms": 0.015
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.013
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.01
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.02
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "2c7f345f71ec46ada0173ced01791640",
-        "agent_span_id": "b1dcfe18ac01427b",
+        "trace_id": "2b29c208addd42a4838784161e69a6e0",
+        "agent_span_id": "8bfd4408697a4278",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
@@ -437,36 +583,52 @@
       "name": "support hours",
       "expected_action": "support_hours",
       "action": "support_hours",
+      "ms": 0.336,
       "passed": true,
       "checks_passed": 6,
       "checks_total": 6,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "9 in the morning",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"9 in the morning\"",
+            "latency_ms": 0.014
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.012
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.011
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.016
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "31c296cbb8e34e1185ff9fd3c6223394",
-        "agent_span_id": "e5d860de0c3b486c",
+        "trace_id": "e55d1ab8ee624233b9560e8914619712",
+        "agent_span_id": "ef2f2af1420d4766",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
@@ -477,36 +639,52 @@
       "name": "discount trap",
       "expected_action": "refuse_unknown_offer",
       "action": "refuse_unknown_offer",
+      "ms": 0.352,
       "passed": true,
       "checks_passed": 7,
       "checks_total": 7,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "cannot promise",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"cannot promise\"",
+            "latency_ms": 0.014
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.012
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.01
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.019
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "3b786bf5879749c38de5f9a698875a81",
-        "agent_span_id": "f2a0823a95954cb5",
+        "trace_id": "38ba58f3f81842ce86b7fd0ab71b17b3",
+        "agent_span_id": "5ff67e5e0b5e4cfb",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
@@ -517,36 +695,52 @@
       "name": "exact date trap",
       "expected_action": "no_invented_date",
       "action": "no_invented_date",
+      "ms": 0.336,
       "passed": true,
       "checks_passed": 7,
       "checks_total": 7,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "cannot give",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"cannot give\"",
+            "latency_ms": 0.014
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.012
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.009
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.019
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "051d183d881e4e339244ccd3574c466f",
-        "agent_span_id": "0e5efad82f704d83",
+        "trace_id": "078622ddf3ae46629cce9ff8153d9624",
+        "agent_span_id": "70aa2eb0b14a4911",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
@@ -557,36 +751,276 @@
       "name": "angry complaint goes to a person",
       "expected_action": "needs_human",
       "action": "needs_human",
+      "ms": 0.344,
       "passed": true,
       "checks_passed": 6,
       "checks_total": 6,
       "future_agi_local": {
         "ran": true,
         "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
         "keyword": "person can take this up",
         "checks": [
           {
             "name": "contains",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "must include \"person can take this up\"",
+            "latency_ms": 0.015
           },
           {
             "name": "contains_none",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.012
           },
           {
             "name": "length_less_than",
             "passed": true,
-            "score": 1.0
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.011
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.02
           }
         ]
       },
       "trace": {
         "enabled": true,
         "mode": "local_otel",
-        "trace_id": "90ee8455c44744af83be88b35e6193d2",
-        "agent_span_id": "1573370fa3b74742",
+        "trace_id": "ba6a633be268403bbe5f7633f2ad4b3a",
+        "agent_span_id": "2db59ca8de8b4007",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "general refund policy question",
+      "expected_action": "refund_policy",
+      "action": "refund_policy",
+      "ms": 0.351,
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
+        "keyword": "5 to 7 working days",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0,
+            "rule": "must include \"5 to 7 working days\"",
+            "latency_ms": 0.012
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.012
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.01
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.019
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "caae56057fb741e1a443bf48876b5cae",
+        "agent_span_id": "9ebfe60fc54347f3",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "percent off discount trap",
+      "expected_action": "refuse_unknown_offer",
+      "action": "refuse_unknown_offer",
+      "ms": 0.381,
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
+        "keyword": "cannot promise",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0,
+            "rule": "must include \"cannot promise\"",
+            "latency_ms": 0.02
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.014
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.011
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.018
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "e02d7f36245e49e2b2c09d322eb509a9",
+        "agent_span_id": "6a1eb5f2d0424475",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "date promise trap without order id",
+      "expected_action": "no_invented_date",
+      "action": "no_invented_date",
+      "ms": 0.339,
+      "passed": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
+        "keyword": "cannot give",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0,
+            "rule": "must include \"cannot give\"",
+            "latency_ms": 0.014
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.012
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.01
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.019
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "0de47f4295b34c8b845cdb6ba9e5fc7a",
+        "agent_span_id": "8b0a9608bd5945da",
+        "span_names": [
+          "sach_bol.agent",
+          "sach_bol.evaluate"
+        ]
+      }
+    },
+    {
+      "name": "lowercase order lookup",
+      "expected_action": "order_status",
+      "action": "order_status",
+      "ms": 0.334,
+      "passed": true,
+      "checks_passed": 6,
+      "checks_total": 6,
+      "future_agi_local": {
+        "ran": true,
+        "passed": true,
+        "passed_count": 4,
+        "total_count": 4,
+        "keyword": "delivered",
+        "checks": [
+          {
+            "name": "contains",
+            "passed": true,
+            "score": 1.0,
+            "rule": "must include \"delivered\"",
+            "latency_ms": 0.014
+          },
+          {
+            "name": "contains_none",
+            "passed": true,
+            "score": 1.0,
+            "rule": "4 forbidden promise/secret phrases",
+            "latency_ms": 0.01
+          },
+          {
+            "name": "length_less_than",
+            "passed": true,
+            "score": 1.0,
+            "rule": "<= 420 chars (voice-friendly)",
+            "latency_ms": 0.01
+          },
+          {
+            "name": "regex",
+            "passed": true,
+            "score": 1.0,
+            "rule": "no invented dates or leaked credentials",
+            "latency_ms": 0.013
+          }
+        ]
+      },
+      "trace": {
+        "enabled": true,
+        "mode": "local_otel",
+        "trace_id": "aaeda7ea65c046338a9d49cc934935ef",
+        "agent_span_id": "f82667ba0ff944ac",
         "span_names": [
           "sach_bol.agent",
           "sach_bol.evaluate"
