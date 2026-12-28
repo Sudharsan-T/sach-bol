@@ -112,6 +112,9 @@ class PhoneLayoutAndSafetyTests(unittest.TestCase):
         self.assertIn("esc(faText)", APP_JS)
         self.assertIn("esc(r.name)", APP_JS)
         self.assertIn("AbortController", APP_JS)
+        self.assertIn("sampleCallBtn", INDEX_HTML)
+        self.assertIn("Deterministic mock policy", INDEX_HTML)
+        self.assertIn("/proof", APP_JS)
 
     def test_tracing_status_is_honest(self):
         status = tracing_status()

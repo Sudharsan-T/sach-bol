@@ -212,7 +212,27 @@ main { padding: 30px 0 56px; }
   margin-bottom: 26px;
 }
 
-.eyebrow-row { margin-bottom: 12px; }
+.eyebrow-row {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.honest-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 
 .kicker {
   display: inline-flex;
@@ -438,6 +458,208 @@ h1 {
   font-size: 14.5px;
   color: var(--muted);
   max-width: 62ch;
+}
+
+/* Voice controls bar */
+.voice-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-inner);
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+}
+
+.voice-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-voice {
+  background: var(--amber);
+  color: #fff;
+  border-color: var(--amber-text);
+}
+
+.btn-voice:hover:not(:disabled) {
+  background: #8f540a;
+}
+
+.btn-mic {
+  background: var(--input-bg);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.btn-mic:hover:not(:disabled) {
+  background: var(--paper-warm);
+  border-color: var(--olive);
+}
+
+.btn-mic.is-listening {
+  background: var(--terracotta);
+  border-color: var(--terracotta-text);
+  color: #fff;
+}
+
+.tts-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.tts-toggle input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--olive);
+  cursor: pointer;
+}
+
+.voice-status {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* Future AGI sponsor proof card (per turn) */
+.sponsor-card {
+  background: var(--paper);
+  border: 1px solid var(--olive-line);
+  border-top: 3px solid var(--olive);
+  border-radius: var(--radius-inner);
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.sponsor-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sponsor-title {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--olive-text);
+}
+
+.sponsor-mode {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.fi-metrics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 6px;
+}
+
+.fi-metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--input-bg);
+  border: 1px solid var(--rule);
+  font-size: 12.5px;
+  min-width: 0;
+}
+
+.fi-metric-item.pass { border-color: var(--olive-line); background: #f4f7f0; }
+.fi-metric-item.fail { border-color: var(--terracotta-line); background: var(--terracotta-soft); }
+.fi-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ink);
+}
+.fi-metric-item.pass .fi-metric-score { color: var(--olive-text); }
+.fi-metric-item.fail .fi-metric-score { color: var(--terracotta-text); }
+.fi-metric-rule {
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.trace-line {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px dashed var(--rule-strong);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+/* Ledger proof KPI strip */
+.proof-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--olive);
+  border-radius: var(--radius-inner);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kpi-value {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 /* Desk grid */
@@ -1198,6 +1420,7 @@ tbody tr.is-clickable:hover { background: var(--paper-tint); }
   .desk { grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); gap: 32px; align-items: start; }
   .result-pane { padding-left: 32px; border-left: 1px solid var(--rule); }
   .facts-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  .proof-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
@@ -1238,7 +1461,19 @@ tbody tr.is-clickable:hover { background: var(--paper-tint); }
   .header-inner { gap: 4px 10px; padding-top: 8px; padding-bottom: 10px; }
   .nav { gap: 2px; width: 100%; justify-content: space-between; }
   .nav-link { padding: 0 10px; font-size: 13.5px; flex: 1 1 auto; }
-  .input-row { flex-direction: column; }
+  .voice-bar { padding: 10px 12px; }
+  .voice-bar-actions { width: 100%; }
+  .voice-bar-actions .btn-voice,
+  .voice-bar-actions .btn-mic {
+    flex: 1 1 auto;
+    padding: 9px 11px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .tts-toggle { padding: 0 2px; min-height: 36px; }
+  .input-row { flex-direction: row; gap: 6px; }
+  .input-row input#msg { padding: 10px 11px; }
+  .input-row .btn-clear { padding: 8px 10px; font-size: 13px; min-width: 54px; }
   .actions button,
   .ledger-actions button { width: 100%; }
   .answer { font-size: 17.5px; padding: 14px 16px; }
