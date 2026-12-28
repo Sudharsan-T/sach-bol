@@ -12,7 +12,7 @@
 - **Track (best fit):** **Customer Support & Experience / Voice AI Reliability**
 - **GitHub Repository (public):** https://github.com/Sudharsan-T/sach-bol
 - **Demo Video (optional, ≤ 3 min):** Script ready in [VIDEO_ASSETS.md](VIDEO_ASSETS.md) (target ~95s)
-- **Live URL:** **Not deployed yet** — runs locally in <30s via `uvicorn app.main:app` (zero paid cloud hosting required; honest status noted)
+- **Live URL:** **Not deployed yet** — [render.yaml](render.yaml) ready for 1-click free-tier deploy (`https://render.com/deploy?repo=https://github.com/Sudharsan-T/sach-bol`); leave `FI_API_KEY`/`FI_SECRET_KEY` blank for `local_otel` mode, or run locally in <30s via `uvicorn app.main:app`
 - **Presentation:** Optional; `README.md` + `docs/future_agi_proof.json` cover architecture, metrics, and reproducible proof
 
 ### Short Pitch (Copy-Paste)

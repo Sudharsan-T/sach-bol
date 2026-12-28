@@ -20,6 +20,17 @@ Open **http://127.0.0.1:8000**:
 
 If `TMPDIR` runs low on space installing `agent-learning-kit`, use `mkdir -p .tmp && TMPDIR=$PWD/.tmp pip install -r requirements.txt`.
 
+## 1-Click Deploy (Render Free Tier)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Sudharsan-T/sach-bol)
+
+Uses [render.yaml](render.yaml) (`plan: free`, `healthCheckPath: /health`, `startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT`):
+1. Click **Deploy to Render** above (or **New → Blueprint** on Render pointing to this repo).
+2. Leave `FI_API_KEY` and `FI_SECRET_KEY` blank for zero-key `local_otel` mode — or set both later for Future AGI Cloud export (`cloud_otel`).
+3. Wait for `/health` to return `200`, then open the generated `https://<service>.onrender.com` URL.
+
+> **Honest note:** Render free tier sleeps after inactivity (cold start ~30–60s on first wake) and stores `/runs` + `/traces` in memory.
+
 ## Verify from CLI
 
 ```bash
@@ -70,7 +81,7 @@ python3 -m unittest tests.test_offline -v
 
 - **Proof artifact:** `16/16` cases passed · `64/64` Future AGI metric checks (`4` metrics) · `32` OTel spans (`local_otel`) · warm p50 **`0.347 ms`** (mean `0.458 ms`, max `1.833 ms`) — see [docs/future_agi_proof.json](docs/future_agi_proof.json).
 - **Tests:** `23 passed` (`pytest`) + `13 OK` (`unittest tests.test_offline`). One upstream `PydanticDeprecatedSince20` warning originates inside `fi.evals.metrics.llm_as_judges.types`.
-- **Cloud export & live deployment:** `FI_API_KEY`/`FI_SECRET_KEY` are not configured in this checkout (`cloud_ready: false`); no hosted public URL is deployed (runs locally).
+- **Cloud export & live deployment:** `FI_API_KEY`/`FI_SECRET_KEY` are not configured in this checkout (`cloud_ready: false`); no hosted public URL is live yet, though [render.yaml](render.yaml) is ready for 1-click free-tier deploy.
 - **Voice honesty:** Uses browser Web Speech API (`SpeechRecognition` / `speechSynthesis`) when supported and clearly labeled simulated caller transcripts otherwise.
 
 ## Docs
