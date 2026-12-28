@@ -14,7 +14,7 @@ Support bots often sound confident even when they invent a refund timeline, a di
 * Routes angry complaints and legal asks to a human.
 * Scores every answer with plain local checks plus Future AGI `fi.alk.evals` (`contains`, `contains_none`, `length_less_than`) when `agent-learning-kit` is installed.
 * Traces every request with Future AGI `fi_instrumentation` OpenTelemetry spans (`sach_bol.agent` as `AGENT`, `sach_bol.evaluate` as `EVALUATOR`), inspectable at `/traces` and optionally exported to Future AGI Cloud when `FI_API_KEY` and `FI_SECRET_KEY` are set.
-* Opens a simple web demo at `/` that starts on the instant refund trap, with one click buttons for each case and a button that runs every case in `data/cases.json`.
+* Opens a warm-paper editorial web demo at `/` (separated into `app/templates/index.html`, `app/static/styles.css`, and `app/static/app.js`) that starts on the instant refund trap, with quick preset buttons, a 12-case replayable proof ledger, live `/traces` and `/runs` inspection tabs, and a read-only `/facts` knowledge view.
 
 **Submission notes:** [SUBMISSION.md](SUBMISSION.md)  
 **Demo video assets:** [VIDEO_ASSETS.md](VIDEO_ASSETS.md)  
@@ -36,7 +36,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Open http://127.0.0.1:8000 in a browser. Other routes are `/eval`, `/runs`, `/traces` and `/health`.
+Open http://127.0.0.1:8000 in a browser. Other routes are `/eval`, `/runs`, `/traces`, `/facts` and `/health`.
 
 If your temp directory runs low on space while installing `agent-learning-kit`, point `TMPDIR` to a local folder:
 
@@ -64,8 +64,8 @@ python3 -m pytest tests -q
 ## Current status and limits
 
 * `.venv/bin/python run_eval.py --save-proof` passes **12/12** cases, runs Future AGI `fi.alk.evals` (`contains`, `contains_none`, `length_less_than`) on **12/12** cases, and exports **24** real `fi_instrumentation` OpenTelemetry spans (`AGENT` + `EVALUATOR`), saved to `docs/future_agi_proof.json`.
-* `.venv/bin/python -m pytest tests -v` passes all 18 tests (API, Future AGI evals, Future AGI tracing, and offline boundary checks).
-* `python3 -m unittest tests.test_offline -v` passes all 11 offline unit tests with plain Python stdlib and zero external packages.
+* `.venv/bin/python -m pytest tests -v` passes all 22 tests (API, validation, static assets, Future AGI evals, Future AGI tracing, and offline boundary/UI checks). One upstream `PydanticDeprecatedSince20` warning comes from `fi.evals.metrics.llm_as_judges.types`.
+* `python3 -m unittest tests.test_offline -v` passes all 13 offline unit tests with plain Python stdlib and zero external packages.
 * Shop policies and orders are static sample dictionaries in `app/policy.py`, and run history / local trace buffer are stored only in memory.
 * Answers are produced by deterministic keyword rules in `app/agent.py`, not a language model.
 * Future AGI local checks and tracing need `agent-learning-kit` installed. When it is missing, the app and eval script report that honestly (`ran: false` / `mode: disabled`) rather than faking a pass.

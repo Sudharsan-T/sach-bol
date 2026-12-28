@@ -91,3 +91,39 @@ def test_demo_first_screen_and_api():
     kinds = {s["kind"] for s in tr["spans"]}
     assert "AGENT" in kinds
     assert "EVALUATOR" in kinds
+
+
+def test_health_facts_runs_and_validation():
+    assert 'href="/static/styles.css"' in client.get("/").text
+    assert client.get("/static/styles.css").status_code == 200
+    assert client.get("/static/app.js").status_code == 200
+
+    health = client.get("/health")
+    assert health.status_code == 200
+    h = health.json()
+    assert h["ok"] is True
+    assert h["future_agi_tracing"]["mode"] in {"disabled", "local_otel", "cloud_otel"}
+
+    facts = client.get("/facts")
+    assert facts.status_code == 200
+    f = facts.json()
+    assert f["policy"]["return_days"] == 30
+    assert "A1001" in f["orders"]
+
+    marker = "Check order A1001 status please"
+    asked = client.post("/ask", json={"message": marker})
+    assert asked.status_code == 200
+    runs = client.get("/runs")
+    assert runs.status_code == 200
+    assert any(r["message"] == marker for r in runs.json()["runs"])
+
+    too_long = client.post("/ask", json={"message": "x" * 501})
+    assert too_long.status_code == 422
+
+
+def test_ask_empty_message_is_graceful():
+    res = client.post("/ask", json={"message": "   "})
+    assert res.status_code == 200
+    body = res.json()
+    assert body["action"] == "ask_order_number"
+    assert body["evaluation"]["passed"] == body["evaluation"]["total"]

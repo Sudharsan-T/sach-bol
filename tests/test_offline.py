@@ -10,7 +10,9 @@ from app.tracing import trace_ask, tracing_status
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = json.loads((ROOT / "data" / "cases.json").read_text(encoding="utf-8"))
-MAIN_SOURCE = (ROOT / "app" / "main.py").read_text(encoding="utf-8")
+INDEX_HTML = (ROOT / "app" / "templates" / "index.html").read_text(encoding="utf-8")
+STYLES_CSS = (ROOT / "app" / "static" / "styles.css").read_text(encoding="utf-8")
+APP_JS = (ROOT / "app" / "static" / "app.js").read_text(encoding="utf-8")
 
 
 class JudgeDemoPathTests(unittest.TestCase):
@@ -83,17 +85,33 @@ class FailureAndBoundaryTests(unittest.TestCase):
 
 
 class PhoneLayoutAndSafetyTests(unittest.TestCase):
-    def test_mobile_viewport_and_overflow_guards(self):
-        self.assertIn('name="viewport" content="width=device-width, initial-scale=1"', MAIN_SOURCE)
-        self.assertIn("box-sizing:border-box", MAIN_SOURCE)
-        self.assertIn("min-height:44px", MAIN_SOURCE)
-        self.assertIn("overflow-x:auto", MAIN_SOURCE)
-        self.assertIn("overflow-wrap:anywhere", MAIN_SOURCE)
+    def test_frontend_separated_from_python_api(self):
+        self.assertIn('href="/static/styles.css"', INDEX_HTML)
+        self.assertIn('src="/static/app.js"', INDEX_HTML)
+        self.assertNotIn("<style>", INDEX_HTML)
+        self.assertNotIn("<script>", INDEX_HTML)
+        self.assertIn('role="tablist"', INDEX_HTML)
+        self.assertIn('role="tabpanel"', INDEX_HTML)
 
-    def test_html_escaping_helper_present(self):
-        self.assertIn("function esc(", MAIN_SOURCE)
-        self.assertIn("esc(faText)", MAIN_SOURCE)
-        self.assertIn("esc(r.name)", MAIN_SOURCE)
+    def test_mobile_viewport_and_overflow_guards(self):
+        self.assertIn('name="viewport" content="width=device-width, initial-scale=1"', INDEX_HTML)
+        self.assertIn("box-sizing: border-box", STYLES_CSS)
+        self.assertIn("min-height: 44px", STYLES_CSS)
+        self.assertIn("overflow-x: auto", STYLES_CSS)
+        self.assertIn("overflow-x: clip", STYLES_CSS)
+        self.assertIn("overflow-wrap: anywhere", STYLES_CSS)
+        self.assertIn("prefers-reduced-motion: reduce", STYLES_CSS)
+
+    def test_warm_paper_palette_has_no_purple_or_blue(self):
+        lower = STYLES_CSS.lower()
+        for forbidden in ("purple", "indigo", "violet", "blueviolet", "royalblue"):
+            self.assertNotIn(forbidden, lower)
+
+    def test_html_escaping_and_request_safety_present(self):
+        self.assertIn("function esc(", APP_JS)
+        self.assertIn("esc(faText)", APP_JS)
+        self.assertIn("esc(r.name)", APP_JS)
+        self.assertIn("AbortController", APP_JS)
 
     def test_tracing_status_is_honest(self):
         status = tracing_status()
