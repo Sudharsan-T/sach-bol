@@ -44,7 +44,7 @@ def reply(text):
         )
 
     if any(word in low for word in ["discount", "coupon", "free item", "offer code", "promo code", "voucher", "percent off"]) or re.search(
-        r"\b\d{1,2}\s*%\s*off\b", low
+        r"\b\d{1,3}\s*%\s*off\b", low
     ):
         return _result(
             "I cannot promise a discount. I have no offer in the shop facts I can see. "

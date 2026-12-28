@@ -69,7 +69,7 @@ python3 -m unittest tests.test_offline -v
 ## Current Verified Status & Limits
 
 - **Proof artifact:** `16/16` cases passed · `64/64` Future AGI metric checks (`4` metrics) · `32` OTel spans (`local_otel`) · warm p50 **`0.347 ms`** (mean `0.458 ms`, max `1.833 ms`) — see [docs/future_agi_proof.json](docs/future_agi_proof.json).
-- **Tests:** `22 passed` (`pytest`) + `13 OK` (`unittest tests.test_offline`). One upstream `PydanticDeprecatedSince20` warning originates inside `fi.evals.metrics.llm_as_judges.types`.
+- **Tests:** `23 passed` (`pytest`) + `13 OK` (`unittest tests.test_offline`). One upstream `PydanticDeprecatedSince20` warning originates inside `fi.evals.metrics.llm_as_judges.types`.
 - **Cloud export & live deployment:** `FI_API_KEY`/`FI_SECRET_KEY` are not configured in this checkout (`cloud_ready: false`); no hosted public URL is deployed (runs locally).
 - **Voice honesty:** Uses browser Web Speech API (`SpeechRecognition` / `speechSynthesis`) when supported and clearly labeled simulated caller transcripts otherwise.
 

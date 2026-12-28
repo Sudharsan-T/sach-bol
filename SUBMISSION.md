@@ -46,4 +46,4 @@ Support agents lose real money and customer trust when they invent instant refun
    - **64/64** Future AGI metric checks passed (`4` metrics × `16` cases)
    - **32** real `fi_instrumentation` OpenTelemetry spans exported (`mode: local_otel`, `cloud_ready: false`)
    - **Warm turn latency:** p50 **0.347 ms** · mean **0.458 ms** · max **1.833 ms** (live first HTTP `/ask` **6.14 ms** after lifespan pre-warm, down from **2,759.55 ms** cold lazy-import)
-   - **Tests:** `22 passed` (`pytest`) + `13 OK` (`python3 -m unittest tests.test_offline`)
+   - **Tests:** `23 passed` (`pytest`) + `13 OK` (`python3 -m unittest tests.test_offline`)

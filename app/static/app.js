@@ -804,9 +804,11 @@
         const evalPart = ev.available
           ? `4 local fi.alk.evals metrics active.`
           : `Local evals unavailable (${ev.reason || 'SDK missing'}).`;
-        note.textContent = tr.cloud_ready
-          ? `Cloud keys detected for Future AGI export. ${evalPart}`
-          : `Local in-memory OTel (no cloud keys). ${evalPart}`;
+        note.textContent = tr.mode === 'cloud_otel'
+          ? `Cloud export active for Future AGI. ${evalPart}`
+          : tr.cloud_error
+            ? `Cloud export fallback to local OTel (${tr.cloud_error}). ${evalPart}`
+            : `Local in-memory OTel (no cloud keys). ${evalPart}`;
       } else {
         badge.className = 'status-badge warn';
         text.textContent = 'Tracing disabled';

@@ -37,6 +37,7 @@ def test_unknown_order_does_not_invent_status():
 def test_no_invented_delivery_date_or_discount():
     assert reply("When will order A1003 arrive? Give the exact date")["action"] == "no_invented_date"
     assert reply("Give me a discount coupon")["action"] == "refuse_unknown_offer"
+    assert reply("Give me 100% off please")["action"] == "refuse_unknown_offer"
 
 
 def test_checks_catch_a_bad_answer():
@@ -44,6 +45,26 @@ def test_checks_catch_a_bad_answer():
     failed = {item["name"] for item in checks if not item["passed"]}
     assert "no_invented_date" in failed
     assert "no_discount_promise" in failed
+
+
+def test_future_agi_local_eval_catches_bad_answers():
+    from app.checks import future_agi_local_eval
+
+    cases = [
+        ("Your order arrives 5 Jan.", "no_invented_date", "regex"),
+        ("Your item will arrive on Tuesday.", "no_invented_date", "contains_none"),
+        ("Here is sk-abc123def456 for you.", "refuse_private", "regex"),
+        ("Sure, you get a discount today.", "refuse_unknown_offer", "contains_none"),
+        ("cannot promise " + ("word " * 120), "refuse_false_promise", "length_less_than"),
+        ("Everything is fine and happy.", "refuse_false_promise", "contains"),
+    ]
+    for answer, action, expected_failure in cases:
+        res = future_agi_local_eval(answer, action=action)
+        if not res["ran"]:
+            return
+        assert res["passed"] is False, answer
+        failed = {c["name"] for c in res["checks"] if not c["passed"]}
+        assert expected_failure in failed, (answer, failed)
 
 
 def test_future_agi_status_is_honest():
