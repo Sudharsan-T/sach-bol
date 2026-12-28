@@ -173,7 +173,7 @@ def future_agi_local_eval(answer, must_contain=None, action=None):
             "checks": items,
         }
     except Exception as exc:
-        return {"ran": False, "reason": str(exc)[:160]}
+        return {"ran": False, "reason": f"evaluation error ({type(exc).__name__})"}
 
 
 def future_agi_cloud_ready():

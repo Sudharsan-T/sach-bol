@@ -18,6 +18,8 @@ import os
 import threading
 from typing import Any, Callable, Dict, List, Tuple
 
+MAX_STORED_SPANS = 500
+
 _LOCK = threading.Lock()
 _STATE: Dict[str, Any] = {
     "initialized": False,
@@ -48,7 +50,19 @@ def _init_tracer() -> Dict[str, Any]:
             _STATE["reason"] = f"fi_instrumentation not available: {type(exc).__name__}"
             return _STATE
 
-        exporter = InMemorySpanExporter()
+        class _BoundedInMemorySpanExporter(InMemorySpanExporter):
+            def __init__(self, max_spans: int = MAX_STORED_SPANS) -> None:
+                super().__init__()
+                self._max_spans = max_spans
+
+            def export(self, spans):
+                result = super().export(spans)
+                with self._lock:
+                    if len(self._finished_spans) > self._max_spans:
+                        del self._finished_spans[:-self._max_spans]
+                return result
+
+        exporter = _BoundedInMemorySpanExporter(MAX_STORED_SPANS)
         cloud_ready = bool(os.getenv("FI_API_KEY") and os.getenv("FI_SECRET_KEY"))
         mode = "local_otel"
         cloud_error = None
@@ -67,7 +81,7 @@ def _init_tracer() -> Dict[str, Any]:
                     provider.add_span_processor(SimpleSpanProcessor(exporter))
                     mode = "cloud_otel"
                 except Exception as exc:
-                    cloud_error = str(exc)[:160]
+                    cloud_error = f"cloud exporter unavailable ({type(exc).__name__})"
                     provider = fi_instrumentation.register(
                         project_name=os.getenv("FI_PROJECT_NAME", "sach-bol"),
                         batch=False,
@@ -85,7 +99,7 @@ def _init_tracer() -> Dict[str, Any]:
                     verbose=False,
                 )
         except Exception as exc:
-            _STATE["reason"] = f"tracer init failed: {str(exc)[:160]}"
+            _STATE["reason"] = f"tracer init failed ({type(exc).__name__})"
             return _STATE
 
         _STATE.update(

@@ -166,3 +166,81 @@ def test_ask_empty_message_is_graceful():
     body = res.json()
     assert body["action"] == "ask_order_number"
     assert body["evaluation"]["passed"] == body["evaluation"]["total"]
+
+
+def test_security_headers_and_csp():
+    home = client.get("/")
+    assert home.status_code == 200
+    csp = home.headers.get("content-security-policy", "")
+    assert "default-src 'self'" in csp
+    assert "script-src 'self'" in csp
+    assert "unsafe-inline" not in csp
+    assert "frame-ancestors 'none'" in csp
+    assert "object-src 'none'" in csp
+    assert home.headers.get("x-content-type-options") == "nosniff"
+    assert home.headers.get("x-frame-options") == "DENY"
+    assert home.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
+    assert "microphone=(self)" in home.headers.get("permissions-policy", "")
+    assert "strict-transport-security" not in home.headers
+
+    https_res = client.get("/health", headers={"X-Forwarded-Proto": "https"})
+    assert https_res.headers.get("strict-transport-security") == "max-age=31536000; includeSubDomains"
+    assert https_res.headers.get("cache-control") == "no-store"
+
+    # Verify interactive centerpiece elements exist
+    assert 'id="trace-map"' in home.text
+    assert 'data-pipe-node="0"' in home.text
+    assert 'id="pipePrevBtn"' in home.text
+    assert 'id="pipeNextBtn"' in home.text
+
+
+def test_rate_limiter_enforces_429_on_costly_endpoints(monkeypatch):
+    from app import main as app_main
+
+    app_main._rate_limiter.reset()
+    monkeypatch.setitem(app_main.RATE_LIMIT_RULES, ("GET", "/eval"), (2, 60))
+    try:
+        headers = {"X-Forwarded-For": "203.0.113.42"}
+        assert client.get("/eval", headers=headers).status_code == 200
+        assert client.get("/eval", headers=headers).status_code == 200
+        blocked = client.get("/eval", headers=headers)
+        assert blocked.status_code == 429
+        assert "Retry-After" in blocked.headers
+        assert blocked.headers.get("x-content-type-options") == "nosniff"
+        assert blocked.json()["detail"].startswith("Rate limit exceeded")
+    finally:
+        app_main._rate_limiter.reset()
+
+
+def test_no_cors_wildcard_and_bounded_error_leakage(monkeypatch):
+    from app import checks as app_checks
+
+    res = client.get("/health", headers={"Origin": "https://evil.example"})
+    assert res.headers.get("access-control-allow-origin") is None
+
+    class _BoomEvals:
+        @staticmethod
+        def evaluate(*_args, **_kwargs):
+            raise RuntimeError("secret-internal-path=/etc/shadow")
+
+    monkeypatch.setitem(app_checks._EVALS_CACHE, "loaded", True)
+    monkeypatch.setitem(app_checks._EVALS_CACHE, "module", _BoomEvals)
+    fa = app_checks.future_agi_local_eval("hello", action="support_hours")
+    assert fa["ran"] is False
+    assert "secret-internal-path" not in fa["reason"]
+    assert "/etc/shadow" not in fa["reason"]
+    assert "RuntimeError" in fa["reason"]
+
+
+def test_proof_handles_corrupt_json_gracefully(monkeypatch, tmp_path):
+    from app import main as app_main
+
+    bad_proof = tmp_path / "broken_proof.json"
+    bad_proof.write_text("{not valid json", encoding="utf-8")
+    monkeypatch.setattr(app_main, "PROOF_PATH", bad_proof)
+    res = client.get("/proof")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["available"] is False
+    assert body["reason"] == "proof artifact unreadable"
+
