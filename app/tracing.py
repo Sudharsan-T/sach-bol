@@ -35,6 +35,10 @@ _STATE: Dict[str, Any] = {
 }
 
 
+def _cloud_keys_configured() -> bool:
+    return bool((os.getenv("FI_API_KEY") or "").strip() and (os.getenv("FI_SECRET_KEY") or "").strip())
+
+
 def _init_tracer() -> Dict[str, Any]:
     with _LOCK:
         if _STATE["initialized"]:
@@ -63,7 +67,7 @@ def _init_tracer() -> Dict[str, Any]:
                 return result
 
         exporter = _BoundedInMemorySpanExporter(MAX_STORED_SPANS)
-        cloud_ready = bool(os.getenv("FI_API_KEY") and os.getenv("FI_SECRET_KEY"))
+        cloud_ready = _cloud_keys_configured()
         mode = "local_otel"
         cloud_error = None
 
@@ -123,8 +127,9 @@ def tracing_status() -> Dict[str, Any]:
     out: Dict[str, Any] = {
         "enabled": st["enabled"],
         "mode": st["mode"],
+        "exporter": "otlp_cloud" if st["mode"] == "cloud_otel" else ("in_memory" if st["enabled"] else "none"),
         "project_name": os.getenv("FI_PROJECT_NAME", "sach-bol"),
-        "cloud_ready": bool(os.getenv("FI_API_KEY") and os.getenv("FI_SECRET_KEY")),
+        "cloud_ready": _cloud_keys_configured(),
     }
     if st["reason"]:
         out["reason"] = st["reason"]
@@ -230,6 +235,7 @@ def trace_ask(
         trace_info = {
             "enabled": True,
             "mode": st["mode"],
+            "exporter": "otlp_cloud" if st["mode"] == "cloud_otel" else "in_memory",
             "trace_id": format(ctx.trace_id, "032x"),
             "agent_span_id": format(ctx.span_id, "016x"),
             "span_names": ["sach_bol.agent", "sach_bol.evaluate"],

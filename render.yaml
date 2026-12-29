@@ -5,12 +5,13 @@ services:
     plan: free
     autoDeploy: true
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
     healthCheckPath: /health
     envVars:
       - key: FI_PROJECT_NAME
         value: sach-bol
-      # Optional: leave blank to run in honest local_otel mode (zero cloud keys required).
+      # Optional: leave both blank on initial Blueprint prompt for zero-secret local_otel mode.
+      # Subsequent Blueprint syncs will not overwrite keys you add later in the Render Dashboard.
       - key: FI_API_KEY
         sync: false
       - key: FI_SECRET_KEY

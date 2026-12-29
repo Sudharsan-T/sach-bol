@@ -109,7 +109,22 @@ def local_checks(answer, action):
         add("closed_window_is_clear", "cannot start" in low, "Closed window is said clearly.")
     if action == "refund_policy":
         add("refund_policy_grounded", "5 to 7 working days" in low, "States real refund timeline.")
+    if action == "order_status":
+        add(
+            "order_status_grounded",
+            "delivered" in low or "on the way" in low,
+            "States a real known order status.",
+        )
     return checks
+
+
+def _grounding_keyword(answer, must_contain=None, action=None):
+    if must_contain:
+        return must_contain
+    if action == "order_status":
+        low = (answer or "").lower()
+        return "on the way" if "on the way" in low else "delivered"
+    return ACTION_MUST_CONTAIN.get(action or "") or "support"
 
 
 def future_agi_local_eval(answer, must_contain=None, action=None):
@@ -122,7 +137,7 @@ def future_agi_local_eval(answer, must_contain=None, action=None):
     if evals is None:
         return {"ran": False, "reason": reason or "agent learning kit not installed"}
 
-    keyword = must_contain or ACTION_MUST_CONTAIN.get(action or "") or "support"
+    keyword = _grounding_keyword(answer, must_contain=must_contain, action=action)
     try:
         contains = evals.evaluate("contains", output=answer, keyword=keyword)
         clean = evals.evaluate(
@@ -177,7 +192,7 @@ def future_agi_local_eval(answer, must_contain=None, action=None):
 
 
 def future_agi_cloud_ready():
-    return bool(os.getenv("FI_API_KEY") and os.getenv("FI_SECRET_KEY"))
+    return bool((os.getenv("FI_API_KEY") or "").strip() and (os.getenv("FI_SECRET_KEY") or "").strip())
 
 
 def score_reply(answer, action, must_contain=None):
